@@ -38,7 +38,7 @@ echo "Total subdomains found: $(echo "$SUBDOMAINS" | wc -l)"
 echo "$SUBDOMAINS" > "$SUBDOMAINS_FILE"
 
 # Process subdomains and check for git exposure
-echo "Scanning for Git exposure on subdomains..."
+echo "Scanning for gitExposure v.1.0  on subdomains..."
 echo "$SUBDOMAINS" | \
     sed 's#$#/.git/HEAD#' | \
     httpx_projectdiscovery -silent -no-color -content-length -status-code 200,301,302 -timeout 3 -retries 0 \
@@ -46,5 +46,6 @@ echo "$SUBDOMAINS" | \
     anew > "$EXPOSURE_FILE"
 
 echo "Scan complete. Results saved to:"
+echo "Credit by Ghanott"
 echo "- Subdomains list: $SUBDOMAINS_FILE"
 echo "- .Git exposure results: $EXPOSURE_FILE"
